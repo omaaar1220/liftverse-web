@@ -1,0 +1,25 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "95SCQ4L7HL.com.liftverse.app"
+        ],
+        "components": [
+          {
+            "/": "/add-friend*"
+          },
+          {
+            "/": "/add-coach*"
+          },
+          {
+            "/": "/join-community*"
+          },
+          {
+            "/": "/import-routine*"
+          }
+        ]
+      }
+    ]
+  }
+}

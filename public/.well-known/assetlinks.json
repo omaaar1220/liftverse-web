@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.liftverse.app",
+      "sha256_cert_fingerprints": [
+        "9C:F3:1B:76:0E:AE:88:7F:8A:C7:9B:58:D1:15:02:D4:AE:CB:03:19:BE:F2:B5:B3:56:5E:B7:DA:90:EA:C9:5A"
+      ]
+    }
+  }
+]
