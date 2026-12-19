@@ -147,6 +147,18 @@
   .checks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; }
   .checks li::before { content: ""; flex: none; width: 20px; height: 20px; margin-top: 2px; border-radius: 50%; background: var(--gold-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.5l2.5 2.5L14 7.5' fill='none' stroke='%23C9A24A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat; }
+  /* Entrenador inteligente: el entrenador de la app con su burbuja (ilustración, no captura) */
+  .smart-media { position: relative; width: 100%; max-width: 420px; min-height: 440px; margin: 0 auto; }
+  .smart-media .trainer { position: absolute; left: -12%; bottom: 0; width: 74%; height: auto; filter: drop-shadow(0 20px 40px rgba(0,0,0,0.6)); }
+  .smart-bubble { position: absolute; right: 0; top: 8px; width: 68%; background: #141018; border: 1px solid rgba(167,139,250,0.55); border-radius: 18px; padding: 16px 18px; box-shadow: 0 0 40px rgba(167,139,250,0.18); }
+  .smart-bubble::after { content: ""; position: absolute; left: 34px; bottom: -8px; width: 14px; height: 14px; background: #141018; border-right: 1px solid rgba(167,139,250,0.55); border-bottom: 1px solid rgba(167,139,250,0.55); transform: rotate(45deg); }
+  .smart-bubble .head { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #a78bfa; text-transform: uppercase; }
+  .smart-bubble .target { font-family: "Bebas Neue", sans-serif; font-size: 36px; line-height: 1; margin: 8px 0 6px; color: #F5F5F5; }
+  .smart-bubble p { font-size: 13px !important; line-height: 1.45; margin: 0 0 6px !important; color: #b9b3c6 !important; }
+  .smart-bubble .note { display: flex; gap: 8px; border-top: 1px solid rgba(167,139,250,0.2); padding-top: 8px; margin-top: 8px; font-size: 12px; color: #b9b3c6; }
+  .smart-bubble .use { margin-top: 10px; text-align: center; font-size: 12px; font-weight: 700; color: #a78bfa; border: 1.5px solid #a78bfa; border-radius: 10px; padding: 8px; }
+  .smart-media .caption { position: absolute; right: 0; bottom: 0; font-size: 11px; color: var(--muted); }
+  @media (max-width: 900px) { .smart-media { min-height: 400px; } }
   .pro-tag { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.12em; color: #0A0A0A; background: var(--gold); padding: 2px 8px; border-radius: 4px; vertical-align: middle; margin-left: 8px; }
 
   /* Gallery carousel */
@@ -284,6 +296,7 @@
     <ul id="menu">
       <li><a href="#universo">El LiftVerso</a></li>
       <li><a href="#funciones">Funciones</a></li>
+      <li><a href="#entrenador">Entrenador</a></li>
       <li><a href="#galeria">La app</a></li>
       <li><a href="#rangos">Rangos</a></li>
       <li><a href="#planes">Planes</a></li>
@@ -367,6 +380,7 @@
         <p class="who">Para todo el que entrena.</p>
         <ul class="checks">
           <li>Registra tus entrenos y rutinas</li>
+          <li>Entrenador inteligente: peso y reps de cada día (Pro)</li>
           <li>Rangos de fuerza, rachas y medallas</li>
           <li>Amigos, versus y comunidades</li>
           <li>Recuperación muscular y progreso</li>
@@ -379,8 +393,8 @@
         <p class="who">Para entrenadores y personal trainers.</p>
         <ul class="checks">
           <li>Panel con todos tus atletas</li>
-          <li>Arma y edita sus rutinas</li>
-          <li>Su progreso, adherencia y recuperación</li>
+          <li>Programas por semanas, con fases y calendario</li>
+          <li>Chat, check-ins semanales y análisis</li>
           <li>Agenda de sesiones personales</li>
         </ul>
         <div class="foot-line"><strong>Gratis hasta 2 atletas</strong><span class="muted">luego $19.990/mes</span></div>
@@ -400,7 +414,7 @@
     </div>
 
     <div class="connect reveal">
-      <div><b>Atleta y Coach</b>Tu coach ve tu progreso y te propone cambios de rutina que tú aceptas o rechazas.</div>
+      <div><b>Atleta y Coach</b>Tu coach te arma un programa por semanas, ve tu progreso y conversa contigo por chat.</div>
       <div><b>Atleta y Gym</b>Tu gimnasio te avisa de clases y noticias, y compites en su ranking con los demás socios.</div>
       <div><b>Atleta y Atleta</b>Amigos, versus, comunidades y entrenos en vivo con quien entrenes.</div>
     </div>
@@ -429,16 +443,45 @@
       <p>Pensada para usarla en el gimnasio: rápida entre series y con una razón para volver cada día.</p>
     </div>
 
+    <div class="split reverse reveal" id="entrenador">
+      <div class="split-media">
+        <div class="smart-media" aria-hidden="true">
+          <img class="trainer" src="/img/entrenador-max.webp" alt="" width="540" height="540" loading="lazy">
+          <div class="smart-bubble">
+            <div class="head"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h0V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h0V4z"/></svg>Entrenador inteligente</div>
+            <div class="target">Hoy: 82,5 kg × 8–10</div>
+            <p>Hiciste 10 reps en todas tus series dos sesiones seguidas: toca subir 2,5 kg y volver a 8 reps.</p>
+            <div class="note">🔥 Antes, una serie de 40 kg × 6 y otra de 65 kg × 3 para calentar.</div>
+            <div class="use">Usar este peso</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <p class="label">Entrenador inteligente <span class="pro-tag">PRO</span></p>
+        <h3>Deja de adivinar qué peso hacer.</h3>
+        <p>En cada ejercicio, tu entrenador te dice qué peso y cuántas repeticiones hacer hoy, según tus sesiones anteriores, tu objetivo y la evidencia científica. Aprende de ti: si un salto de peso no te sale, vuelve atrás y sube más despacio.</p>
+        <ul class="checks">
+          <li>Peso y reps de cada serie, con doble progresión</li>
+          <li>Se ajusta serie a serie durante el entreno</li>
+          <li>Descanso según el ejercicio y cómo calentar</li>
+          <li>Cuenta tus series por músculo cada semana</li>
+          <li>Te avisa si te estancas y te propone una semana liviana</li>
+          <li>Te recomienda la rutina que más te sirve, acomodada a tus días</li>
+        </ul>
+      </div>
+    </div>
+
     <div class="split reveal">
       <div class="split-media"><div class="phone"><img src="/img/app/rangos.webp" alt="Pantalla de rangos de LiftVerse con el Rango General Legendario 1" width="600" height="1220" loading="lazy"></div></div>
       <div>
         <p class="label">Rangos de fuerza</p>
         <h3>Sabe exactamente qué tan fuerte eres.</h3>
-        <p>LiftVerse compara lo que levantas con estándares de fuerza ajustados a tu cuerpo. Nada de números sueltos: un rango claro por ejercicio y un Rango General cuando registras 5 ejercicios.</p>
+        <p>LiftVerse compara lo que levantas con estándares de fuerza ajustados a tu cuerpo. Nada de números sueltos: un rango claro por ejercicio y un Rango General cuando tienes 3 ejercicios con rango. Con tus puntos LiftVerse compites en el ranking global, de tu región y de tus amigos.</p>
         <ul class="checks">
           <li>Rango por ejercicio y por grupo muscular</li>
           <li>Ajustado a tu peso, altura, edad y género</li>
           <li>Te avisa cuando subes de rango, y a tus amigos también</li>
+          <li>Rankings global, regional y de amigos</li>
         </ul>
       </div>
     </div>
@@ -521,11 +564,15 @@
       <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.5 1.5-4 2.5-5 .3 1.7 1 2.7 2 3.2C11 9 11 6 12 3z"/></svg></div><h3>Rachas inteligentes</h3><p>Tu racha respeta los días de descanso de tu rutina. Si fallas un día, puedes recuperarla.</p></div>
       <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div><h3>75 medallas</h3><p>Por constancia, récords, rangos, versus y comunidades. Una vez ganadas, son tuyas para siempre.</p></div>
       <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l7 7M20 4l-7 7M4 20l5-5M20 20l-5-5M3 9V4h5M21 9V4h-5"/></svg></div><h3>Versus 1 contra 1</h3><p>Reta a un amigo por una semana o un mes: más kilos, mejor adherencia o mejor puntaje general.</p></div>
-      <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.3 1.5 4.5 4"/></svg></div><h3>Comunidades</h3><p>Ranking semanal y mensual, muro con los entrenos de todos y una meta grupal.</p></div>
+      <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-5.5 6.5-5.5s6 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4.3 1.5 4.5 4"/></svg></div><h3>Comunidades</h3><p>Ranking semanal y mensual, un muro con mensajes y logros, y una meta grupal.</p></div>
       <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7" height="14" rx="1.5"/><rect x="14" y="5" width="7" height="14" rx="1.5"/><path d="M10 12h4"/></svg></div><h3>Entrena con un amigo</h3><p>La misma lista de ejercicios en los dos teléfonos, en vivo. Cada uno anota sus propios pesos.</p></div>
-      <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><h3>Modo Coach</h3><p>Tu coach ve tu progreso y te propone cambios de rutina que tú aceptas o rechazas. Para ti es gratis.</p></div>
+      <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><h3>Modo Coach</h3><p>Tu coach te arma un programa por semanas, ve tu progreso y te escribe por chat. Para ti es gratis.</p></div>
       <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/></svg></div><h3>Comparte rutinas</h3><p>Pasa tu rutina a un amigo con un código o un QR, y la importa con un toque.</p></div>
-      <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div><h3>Tienda y temas</h3><p>Gana GymCoins con tus medallas y cámbialos por temas, títulos y marcos para tu perfil.</p></div>
+      <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></div><h3>Tienda y temas</h3><p>Gana GymCoins con tus medallas y cámbialos por temas, títulos, marcos y mascotas.</p></div>
+      <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6" r="3"/><path d="M6 21v-3a6 6 0 0 1 12 0v3"/></svg></div><h3>Tu entrenador</h3><p>Max o Kira te acompañan: te recuerdan el entreno del día, te dan consejos y celebran tus récords.</p></div>
+      <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h4V10H4zM10 18h4V4h-4zM16 18h4v-6h-4z"/></svg></div><h3>Rankings LiftVerse</h3><p>Tus puntos según tus rangos, contra todos, los de tu región y tus amigos.</p></div>
+      <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Chat con amigos</h3><p>Conversa con tus amigos y con tu coach sin salir de la app, y felicítalos por sus logros.</p></div>
+      <div class="tile reveal"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg></div><h3>Widgets</h3><p>Tu racha, tu rango y el entreno de hoy en la pantalla de inicio, y el tiempo del descanso en vivo.</p></div>
     </div>
   </div>
 </section>
@@ -575,10 +622,12 @@
         <div class="price">$4.990 <small>CLP / mes</small></div>
         <span class="muted">o $39.990 al año · pruébalo 7 días gratis</span>
         <ul class="checks">
+          <li><b>Entrenador inteligente</b></li>
           <li>Tu cuerpo por rangos</li>
+          <li>Rankings global, regional y de amigos</li>
           <li>Detalle de recuperación por músculo</li>
           <li>Estadísticas avanzadas</li>
-          <li>Hasta 10 rutinas guardadas</li>
+          <li>Rutinas guardadas sin límite</li>
           <li>Bono mensual y comunidades sin costo</li>
         </ul>
       </div>
@@ -588,8 +637,9 @@
         <span class="muted">Sin límite: $19.990 al mes o $159.990 al año · aparte de Pro</span>
         <ul class="checks">
           <li>Panel con todos tus atletas</li>
-          <li>Arma y edita sus rutinas</li>
-          <li>Su progreso, récords y adherencia</li>
+          <li>Programas por semanas, fases y calendario</li>
+          <li>Chat y check-ins semanales</li>
+          <li>Análisis: adherencia, series por músculo y 1RM</li>
           <li>Su recuperación muscular</li>
           <li>Agenda de sesiones personales</li>
         </ul>
@@ -608,7 +658,7 @@
     <div class="gym-bar reveal">
       <div>
         <h3>¿Eres coach?</h3>
-        <p>Además de la app, tienes un portal web para ver a tus atletas desde el computador: su racha, su rutina, cada entreno con sus series, sus récords y su peso. Entra con la misma cuenta de la app en la que activaste el Modo Coach.</p>
+        <p>Además de la app, tienes un portal web para trabajar desde el computador: arma programas por semanas, revisa los check-ins, conversa con tus atletas y mira cada entreno con sus series, sus récords y su peso. Entra con la misma cuenta de la app en la que activaste el Modo Coach.</p>
       </div>
       <div class="gym-actions">
         <a class="btn btn-gold" href="https://coach.liftverse.app" rel="noopener">Acceso coaches</a>
@@ -630,7 +680,15 @@
       </details>
       <details class="reveal">
         <summary>¿LiftVerse es gratis?</summary>
-        <p>Sí. Registrar entrenos, los rangos, las rachas, las medallas, los amigos, los versus y las comunidades son gratis y sin anuncios. LiftVerse Pro es opcional y suma funciones avanzadas como Tu cuerpo por rangos y estadísticas. Si eres entrenador, el Modo Coach es gratis hasta 2 atletas; para más, tiene su propio plan aparte de Pro.</p>
+        <p>Sí. Registrar entrenos, los rangos, las rachas, las medallas, los amigos, los versus y las comunidades son gratis y sin anuncios. LiftVerse Pro es opcional y suma funciones avanzadas como el Entrenador inteligente, Tu cuerpo por rangos y estadísticas. Si eres entrenador, el Modo Coach es gratis hasta 2 atletas; para más, tiene su propio plan aparte de Pro.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿Qué es el Entrenador inteligente?</summary>
+        <p>Es la función principal de LiftVerse Pro. En cada ejercicio te dice qué peso y cuántas repeticiones hacer hoy, mirando tus sesiones anteriores y tu objetivo (ganar músculo, fuerza, perder grasa o resistencia). Sigue reglas de estudios y guías como las del ACSM: primero más repeticiones y después más peso, sube solo cuando lo lograste en todas tus series, te dice cuánto descansar y te avisa si llevas semanas estancado. Puedes probarlo 7 días gratis.</p>
+      </details>
+      <details class="reveal">
+        <summary>¿Y si ya tengo un coach?</summary>
+        <p>Manda tu coach. Si entrenas con un programa de tu coach, el Entrenador inteligente no se mete: sigues lo que él te indica, y él ve tus entrenos, tu progreso y tus check-ins.</p>
       </details>
       <details class="reveal">
         <summary>Tengo un gimnasio, ¿cómo lo sumo?</summary>
@@ -638,15 +696,15 @@
       </details>
       <details class="reveal">
         <summary>¿Cómo se calcula mi rango?</summary>
-        <p>Comparamos tus mejores series de cada ejercicio con estándares de fuerza ajustados a tu peso, altura, edad y género. Así, un rango Oro significa lo mismo para una persona de 60 kg que para una de 100 kg. Cuando tienes 5 ejercicios con rango, se desbloquea tu Rango General.</p>
+        <p>Comparamos tus mejores series de cada ejercicio con estándares de fuerza ajustados a tu peso, altura, edad y género. Así, un rango Oro significa lo mismo para una persona de 60 kg que para una de 100 kg. Cuando tienes 3 ejercicios con rango, se desbloquea tu Rango General.</p>
       </details>
       <details class="reveal">
         <summary>¿Necesito saber entrenar para usarla?</summary>
-        <p>No. Al empezar eliges tu objetivo y tu nivel, y la app te propone una rutina. Los ejercicios traen foto e instrucciones paso a paso.</p>
+        <p>No. Al empezar eliges tu objetivo, tu nivel y cuántos días puedes entrenar, y la app te propone una rutina. Los ejercicios traen foto e instrucciones paso a paso, y con Pro el Entrenador inteligente te dice qué peso hacer cada día.</p>
       </details>
       <details class="reveal">
         <summary>¿Puedo usar mi propia rutina?</summary>
-        <p>Sí. Puedes crear tu rutina desde cero, editar una de las que vienen, cambiar ejercicios, series y repeticiones, y guardar varias rutinas para alternarlas.</p>
+        <p>Sí. Puedes crear tu rutina desde cero, editar una de las que vienen, cambiar ejercicios, series y repeticiones, y guardar varias rutinas para alternarlas. También puede repetirse distinto cada semana: semanas A, B y C que se turnan, o un ciclo de días que se acomoda si faltas uno.</p>
       </details>
       <details class="reveal">
         <summary>¿Puedo registrar en libras?</summary>
